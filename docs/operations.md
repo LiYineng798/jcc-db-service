@@ -88,9 +88,9 @@ pg_restore --dbname="$RESTORE_DATABASE_URL" --no-owner --no-acl --exit-on-error 
 .venv/bin/python scripts/verify_integrity.py --database-url "$TARGET_DATABASE_URL"
 ```
 
-**已核对的限制**：现有 TABLE_ORDER 不包含 site_notices、live_comp_upload_jobs、password_reset_requests；
+**已核对的限制**：现有 TABLE_ORDER 不包含 site_notices、password_reset_requests；
 verify_counts 共用同一名单，全部通过也不能证明这些表已迁移。
-旧 app_settings 的通知兼容数据不能代替完整的多通知库。上传任务/重置请求是否迁移还需确定保留政策。
+旧 app_settings 的通知兼容数据不能代替完整的多通知库。重置请求是否迁移还需确定保留政策。上传任务随表导入；恢复前停用 Web worker，恢复关联输入文件、版本及图片，核对 input_path 后再启动。
 改变导入名单前必须完成隔离数据迁移演练。完整备份/恢复使用 pg_dump/pg_restore。
 
 ## 验证边界

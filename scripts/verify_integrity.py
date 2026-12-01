@@ -127,6 +127,9 @@ CHECKS = [
     ('notification actors reference interaction notices and users', "SELECT COUNT(*) FROM notification_actors a LEFT JOIN user_notifications n ON n.id=a.notification_id LEFT JOIN users u ON u.id=a.actor_user_id WHERE n.id IS NULL OR u.id IS NULL OR n.kind NOT IN ('like','favorite','copy') OR n.user_id=a.actor_user_id"),
 
     ('automation account belongs to an automation user', "SELECT COUNT(*) FROM automation_accounts a LEFT JOIN users u ON u.id=a.user_id WHERE u.id IS NULL OR u.role<>'automation'"),
+    ('AI upload jobs have an owner and authorization versions', """SELECT COUNT(*) FROM live_comp_upload_jobs j
+        LEFT JOIN automation_accounts a ON a.user_id=j.created_by WHERE j.source='automation'
+        AND (a.user_id IS NULL OR j.automation_session_version IS NULL OR j.automation_grant_version IS NULL)"""),
     ('deleted automation account is disabled', "SELECT COUNT(*) FROM automation_accounts a JOIN users u ON u.id=a.user_id WHERE a.deleted_at IS NOT NULL AND u.status<>'disabled'"),
 
     ('orange deck owner exists', 'SELECT COUNT(*) FROM orange_decks d LEFT JOIN users u ON u.id=d.user_id WHERE u.id IS NULL'),
